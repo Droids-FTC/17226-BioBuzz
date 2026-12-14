@@ -74,7 +74,7 @@ public class BasicOmniOpMode_Linear extends LinearOpMode {
     private DcMotor backLeftDrive = null;
     private DcMotor frontRightDrive = null;
     private DcMotor backRightDrive = null;
-    private DcMotorEx flyWheel = null;
+//    private DcMotorEx flyWheel = null;
 
     @Override
     public void runOpMode() {
@@ -85,7 +85,7 @@ public class BasicOmniOpMode_Linear extends LinearOpMode {
         backLeftDrive = hardwareMap.get(DcMotor.class, "leftBack");
         frontRightDrive = hardwareMap.get(DcMotor.class, "rightFront");
         backRightDrive = hardwareMap.get(DcMotor.class, "rightBack");
-        flyWheel = hardwareMap.get(DcMotorEx.class, "flyWheel");
+//        flyWheel = hardwareMap.get(DcMotorEx.class, "flyWheel");
 
         // ########################################################################################
         // !!!            IMPORTANT Drive Information. Test your motor directions.            !!!!!
