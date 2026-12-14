@@ -7,6 +7,10 @@ import com.pedropathing.math.Pose;
 import static com.pedropathing.api.Paths.*;
 import com.pedropathing.paths.Path;
 
+import com.pedropathing.ivy.Scheduler;
+import static com.pedropathing.ivy.Scheduler.schedule;
+import static com.pedropathing.ivy.pedro.PedroCommands.follow;
+
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 
@@ -26,17 +30,20 @@ public class ExampleAuto extends OpMode {
 
     @Override
     public void init() {
+        Scheduler.reset();
+
         follower = Constants.create(hardwareMap);
         follower.setPose(startPose);
     }
 
     @Override
     public void start() {
-
+        schedule(follow(follower, park()));
     }
 
     @Override
     public void loop() {
-
+        follower.update();
+        Scheduler.execute();
     }
 }
