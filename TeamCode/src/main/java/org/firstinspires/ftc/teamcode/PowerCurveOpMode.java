@@ -19,12 +19,11 @@ public class PowerCurveOpMode extends OpMode {
 
     @Override
     public void loop() {
-        double drive = applyPowerCurve(-gamepad1.left_stick_y, 2.0, 0.05, 0.05);
-        double strafe = applyPowerCurve(gamepad1.left_stick_x, 2.0, 0.05, 0.08);
+        double drive = applyPowerCurve(-gamepad1.left_stick_y, 2.0, 0.05, 0.15);
+        double strafe = applyPowerCurve(gamepad1.left_stick_x, 2.0, 0.05, 0.15);
         double turn = applyPowerCurve(gamepad1.right_stick_x, 2.0, 0.05, 0.15);
 
-        ManualDrive.driveOrHold(
-                follower,
+        follower.manual(
                 drive,
                 strafe,
                 turn
